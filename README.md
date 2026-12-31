@@ -1,50 +1,81 @@
+<div align="center">
+
+<img src="https://github.com/CoreLightMc.png?size=256" width="140" alt="CoreLight" />
+
 # FakePlayers
 
-Fake players for testing a [CoreLight](https://github.com/CoreLightMc/CoreLight) server. They join, walk, dig, build, fight and chat, so you can see how your server and your plugins behave with many players online.
+**Simulated players for testing and benchmarking CoreLight servers and plugins.**
 
-## Installation
+![Go](https://img.shields.io/badge/Language-Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+![CoreLight](https://img.shields.io/badge/CoreLight-0.8.0-7C3AED?style=for-the-badge)
+![Category](https://img.shields.io/badge/Category-Load%20Testing-8B5CF6?style=for-the-badge)
+![License](https://img.shields.io/badge/License-LGPL--3.0-A78BFA?style=for-the-badge)
 
-1. Download this repository as a ZIP and unpack it.
-2. Put the folder into the `plugins` folder of your server.
-3. Restart the server. The first start takes a little longer, because the plugin is built.
+[**CoreLight**](https://github.com/CoreLightMc/CoreLight) · [**Plugin Documentation**](https://github.com/CoreLightMc/CoreLight/blob/main/docs/api/guide.md) · [**Download**](https://github.com/CoreLightMc-Bundle/FakePlayers/archive/refs/heads/main.zip)
 
-Tested with CoreLight 0.8.0.
+</div>
+
+---
+
+FakePlayers is a CoreLight plugin designed to simulate player activity in controlled testing environments. Simulated players join, explore, interact with blocks, fight and chat, allowing developers and server operators to evaluate performance and plugin behavior under load.
+
+## Features
+
+- Simulated player joining, movement, exploration and chat.
+- Eight configurable behavior profiles, including building, mining and combat.
+- Controlled spawn rate and player limits.
+- Configurable block restoration and real-player attack restrictions.
+- Live player activity and traffic reporting through commands.
+
+## Getting Started
+
+1. [Download the repository](https://github.com/CoreLightMc-Bundle/FakePlayers/archive/refs/heads/main.zip) and extract it.
+2. Place the extracted plugin folder in your CoreLight server's `plugins/` directory.
+3. Restart the server. CoreLight builds the plugin on its first load.
+
+> **Compatibility:** Tested with CoreLight 0.8.0.
 
 ## Commands
 
-Operators and the console can use `/fake` (permission `fakeplayers.use`).
+Operators and the server console can use `/fake` with the `fakeplayers.use` permission.
 
-| Command | What it does |
-|---|---|
-| `/fake add 20` | Adds 20 fake players near you |
-| `/fake add 20 miner` | Adds 20 with one behaviour |
-| `/fake add 20 miner lobby` | Adds them in the world `lobby` |
-| `/fake do fighter` | Changes the behaviour of all of them |
-| `/fake come` | Brings all of them to you |
-| `/fake list` | Shows how many there are, where they are and their traffic |
-| `/fake remove 5` | Removes the newest five |
-| `/fake remove all` | Removes all of them |
+| Command | Description |
+| --- | --- |
+| `/fake add 20` | Add 20 simulated players near you. |
+| `/fake add 20 miner` | Add 20 players with the miner behavior. |
+| `/fake add 20 miner lobby` | Add players in the specified world. |
+| `/fake do fighter` | Change the behavior of all simulated players. |
+| `/fake come` | Bring all simulated players to your location. |
+| `/fake list` | Display counts, locations and traffic. |
+| `/fake remove 5` | Remove the five most recently added players. |
+| `/fake remove all` | Remove all simulated players. |
 
-Behaviours: `player` (a bit of everything), `walker`, `explorer`, `miner`, `builder`, `fighter`, `social`, `afk`.
+**Behavior profiles:** `player`, `walker`, `explorer`, `miner`, `builder`, `fighter`, `social`, `afk`.
 
-## Settings
+## Configuration
 
-The settings are in `plugin_data/FakePlayers/config.yml`, which is made at the first start. The ones you are most likely to change:
+The configuration file is generated on first startup at `plugin_data/FakePlayers/config.yml`.
 
-| Setting | Default | Meaning |
-|---|---|---|
-| `most` | `200` | The most fake players at a time. `max-players` in `server.properties` counts as well |
-| `join-per-second` | `4` | How many join each second |
-| `blocks` | `true` | Whether they may dig and build |
-| `restore-seconds` | `60` | When their blocks are put back |
-| `attack-players` | `false` | Whether they may attack real players |
+| Setting | Default | Description |
+| --- | --- | --- |
+| `most` | `200` | Maximum simulated players, subject to the server's `max-players` limit. |
+| `join-per-second` | `4` | Number of simulated players joining per second. |
+| `blocks` | `true` | Allow simulated players to mine and build. |
+| `restore-seconds` | `60` | Delay before modified blocks are restored. |
+| `attack-players` | `false` | Allow attacks against real players. |
 
-## Good to know
+## Testing Notes
 
-- Blocks they change are put back after a while and when the server stops. After a crash they are not, so test in a world that may change.
-- They count as players for `max-players` and for other plugins.
-- For a load test, add them, wait until all have joined and run `/timings 60`.
+- Use a dedicated test world. Modified blocks are restored after the configured delay and during clean server shutdown; restoration is not guaranteed after a crash.
+- Simulated players count toward the server's player limit and are visible to other plugins.
+- For a load test, spawn the desired number of players, wait for them to join, then run `/timings 60`.
 
 ## License
 
-[LGPL-3.0](LICENSE)
+Licensed under [LGPL-3.0](LICENSE).
+
+<div align="center">
+
+**Part of the CoreLight ecosystem.**
+
+</div>
